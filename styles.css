@@ -496,22 +496,22 @@ html:has(.lb[open]) { overflow: hidden; }
 
 /* ---------- how: tiles that grow ---------- */
 .how { position: relative; padding: var(--section) var(--margin); }
-.how__title { position: absolute; top: var(--section); left: var(--margin); width: 52%; }
-.how__steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-items: end; }
+/* the title sits in the space above the first, shortest tile */
+.how__title { position: absolute; top: var(--section); left: var(--margin); width: calc((100% - 2 * var(--margin)) / 4 - 12px); }
+.how__steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px clamp(16px, 1.6vw, 24px); align-items: end; }
 .how__step { display: grid; gap: 10px; align-content: end; }
 .how__step:nth-child(1) { grid-column: 1 / 4; }
 .how__step:nth-child(2) { grid-column: 4 / 8; }
 .how__step:nth-child(3) { grid-column: 8 / 13; }
 .how__tile { position: relative; border-radius: var(--radius); overflow: clip; display: grid; place-items: end center; margin-bottom: 14px; }
 .how__step:nth-child(1) .how__tile { height: clamp(220px, 30vh, 300px); }
-.how__step:nth-child(2) .how__tile { height: clamp(300px, 44vh, 440px); }
-.how__step:nth-child(3) .how__tile { height: clamp(400px, 60vh, 600px); }
+/* the photos keep their own shape, so the whole cake is always in view */
+.how__step:nth-child(2) .how__tile { aspect-ratio: 1200 / 1438; }
+.how__step:nth-child(3) .how__tile { aspect-ratio: 1; }
 .how__tile--ink { background: var(--ink); color: var(--paper); place-items: center; padding: 28px; }
 .how__tile img { width: 88%; height: 88%; object-fit: contain; object-position: 50% 100%; }
 .how__tile--photo { background: var(--paper); place-items: stretch; }
-.how__tile--photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.how__tile--a { background: var(--a); }
-.how__tile--a img { width: 94%; }
+.how__tile--photo img { width: 100%; height: 100%; object-fit: cover; }
 .how__quote { font-family: var(--hand); font-size: var(--step-lead); font-weight: 800; font-variation-settings: "BNCE" 40, "INFM" 70; line-height: 1.1; text-align: center; }
 .how__name { font-size: var(--step-body); font-weight: 750; }
 .how__step p:not(.how__quote) { max-width: 34ch; }
@@ -773,11 +773,10 @@ html:has(.lb[open]) { overflow: hidden; }
   .gal__head { grid-template-columns: 1fr; gap: 20px; }
   .gal__head p { justify-self: start; }
   .how__title { position: static; width: auto; margin-bottom: 40px; }
-  .how__steps { grid-template-columns: 1fr; gap: 28px; }
+  .how__steps { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
   .how__step:nth-child(n) { grid-column: auto; }
-  .how__step:nth-child(1) .how__tile { height: 46vw; }
-  .how__step:nth-child(2) .how__tile { height: 62vw; }
-  .how__step:nth-child(3) .how__tile { height: 78vw; }
+  .how__step:nth-child(1) { grid-column: 1 / -1; }
+  .how__step:nth-child(1) .how__tile { height: 30vw; }
   .rev { grid-template-columns: 1fr; }
   .rev__pic { position: static; order: 2; }
   .rev__pic img { aspect-ratio: 1; object-position: 50% 0%; }
@@ -842,6 +841,8 @@ html:has(.lb[open]) { overflow: hidden; }
   .menu__cards { grid-template-columns: 1fr 1fr; gap: 24px 10px; }
   .card__pic { border-radius: 20px; }
   .card__line { flex-direction: column; gap: 2px; }
+  .how__steps { grid-template-columns: 1fr; }
+  .how__step:nth-child(1) .how__tile { height: 46vw; }
   .menu__techs { grid-template-columns: 1fr; }
   .season { grid-template-columns: 1fr; padding: 10px 10px 24px; }
   .season__pic { max-height: 420px; }

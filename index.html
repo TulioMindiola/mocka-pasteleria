@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mocka Pastelería · Tortas esculpidas y pintadas a mano en Bogotá</title>
-  <meta name="description" content="Mocka Pastelería, de la artista Yos Art: tortas 3D esculpidas y pintadas a mano en Bogotá, temáticas, infantiles, cupcakes y cake pops. Cotiza por WhatsApp al 300 608 0239.">
+  <meta name="description" content="Mocka Pastelería, de la artista Yosbelys Alicandú: tortas 3D esculpidas y pintadas a mano en Teusaquillo, Bogotá. Dinosaurios, personajes, comida en torta, 15 años, cupcakes y cake pops. Cotiza por WhatsApp al 300 608 0239.">
   <link rel="canonical" href="https://tuliomindiola.github.io/mocka-pasteleria/">
   <meta name="theme-color" content="#1b1214">
   <link rel="icon" type="image/svg+xml" href="assets/marca/favicon.svg">
@@ -14,17 +14,15 @@
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Mocka Pastelería">
   <meta property="og:title" content="Sí, es torta. · Mocka Pastelería">
-  <meta property="og:description" content="Tortas esculpidas y pintadas a mano en Bogotá por la artista Yos Art. Cotiza por WhatsApp.">
+  <meta property="og:description" content="Tortas esculpidas y pintadas a mano en Bogotá por la artista Yosbelys Alicandú. Cotiza por WhatsApp.">
   <meta property="og:url" content="https://tuliomindiola.github.io/mocka-pasteleria/">
   <meta property="og:image" content="https://tuliomindiola.github.io/mocka-pasteleria/assets/og-mocka.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Shantell+Sans:wght,BNCE,INFM@500..800,-100..100,0..100&display=swap">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/recortes/triceratops.webp" imagesrcset="assets/recortes/sm/triceratops.webp 480w, assets/recortes/triceratops.webp 1000w" imagesizes="(min-width: 800px) 40vw, 70vw">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,12 +30,26 @@
     "name": "Mocka Pastelería",
     "url": "https://tuliomindiola.github.io/mocka-pasteleria/",
     "image": "https://tuliomindiola.github.io/mocka-pasteleria/assets/og-mocka.jpg",
+    "logo": "https://tuliomindiola.github.io/mocka-pasteleria/assets/marca/apple-touch-icon.png",
     "slogan": "Arte con sabor a felicidad",
-    "description": "Pastelería artesanal de la artista Yos Art: tortas 3D esculpidas y pintadas a mano, temáticas, infantiles, cupcakes y cake pops.",
+    "description": "Pastelería artesanal de la artista Yosbelys Alicandú: tortas 3D esculpidas y pintadas a mano, temáticas, infantiles, 15 años, cupcakes y cake pops.",
     "telephone": "+57 300 608 0239",
-    "address": { "@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO" },
-    "founder": { "@type": "Person", "name": "Yosbelys Alicandú" },
-    "sameAs": ["https://www.instagram.com/mockapasteleria/"]
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrera 16 # 35-56, Teusaquillo",
+      "addressLocality": "Bogotá",
+      "addressRegion": "Bogotá D.C.",
+      "postalCode": "111311",
+      "addressCountry": "CO"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Mocka+Pasteler%C3%ADa%2C+Carrera+16+%2335-56%2C+Teusaquillo%2C+Bogot%C3%A1",
+    "areaServed": { "@type": "City", "name": "Bogotá" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00" }
+    ],
+    "founder": { "@type": "Person", "name": "Yosbelys Alicandú", "sameAs": "https://www.instagram.com/yos___art/" },
+    "sameAs": ["https://www.instagram.com/mockapasteleria/", "https://www.facebook.com/mockapasteleria/"]
   }
   </script>
   <script>document.documentElement.classList.add("js")</script>
@@ -46,6 +58,9 @@
   <a class="skip" href="#yos">Saltar al contenido</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A12.94 12.94 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.6c-2 0-3.95-.54-5.65-1.56l-.4-.24-3.97 1.04 1.06-3.86-.26-.4A10.56 10.56 0 0 1 5.4 16c0-5.86 4.77-10.62 10.64-10.62 5.86 0 10.6 4.76 10.6 10.62 0 5.86-4.74 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.2-.19-.33-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.25-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.57 1.14 3.08 1.3 3.29.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5-4.8-4.5 6.5-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   </svg>
 
   <nav class="bar" data-bar aria-label="Principal">
@@ -61,7 +76,7 @@
     <ul class="bar__links">
       <li><a href="#triceratops" data-spy style="--dot:var(--m)">Tortas 3D</a></li>
       <li><a href="#galeria" data-spy style="--dot:var(--o)">Galería</a></li>
-      <li><a href="#como" data-spy style="--dot:var(--c)">Cómo se hace</a></li>
+      <li><a href="#opiniones" data-spy style="--dot:var(--c)">Opiniones</a></li>
       <li><a href="#carta" data-spy style="--dot:var(--k)">La carta</a></li>
       <li><a href="#preguntas" data-spy style="--dot:var(--a)">Preguntas</a></li>
     </ul>
@@ -83,7 +98,7 @@
     </div>
 
     <h1 class="hero__title lines"><span class="line"><span data-line style="--i:0">Sí, es <br class="br-phone">torta.</span></span></h1>
-    <p class="hero__lead" data-load style="--d:520ms">Triceratops, catrinas, zombis y hasta tu perro en miniatura: tortas esculpidas y pintadas a mano en Bogotá por la artista Yos Art.</p>
+    <p class="hero__lead" data-load style="--d:520ms">Dinosaurios, personajes favoritos, dulces figuras modeladas, la última tendencia en repostería y más.</p>
 
     <div class="stack">
       <nav class="folders" aria-label="Secciones">
@@ -113,22 +128,26 @@
     <section class="yos" id="yos" aria-labelledby="yos-title">
       <div class="yos__panel">
         <div class="yos__text">
-          <h2 class="head" id="yos-title" data-reveal>Hecha a mano. Literal.</h2>
-          <p class="statement" data-reveal style="--r:1">Yos Art lleva once años esculpiendo tortas:
-            <span class="nw">dinosaurios <span class="pip"><img src="assets/fotos/sm/tri-terminada.webp" alt="" width="640" height="766" loading="lazy" style="object-position:50% 45%"></span>,</span>
-            <span class="nw">catrinas <span class="pip"><img src="assets/fotos/sm/catrina-frente.webp" alt="" width="640" height="763" loading="lazy" style="object-position:50% 12%"></span>,</span>
-            <span class="nw">zombis <span class="pip pip--wide"><img src="assets/fotos/sm/zombie-ojo.webp" alt="" width="640" height="752" loading="lazy" style="object-position:50% 30%"></span></span>
-            <span class="nw">y retratos <span class="pip pip--wide"><img src="assets/fotos/sm/emma-detalle.webp" alt="" width="640" height="746" loading="lazy" style="object-position:60% 30%"></span></span> que se comen.</p>
-          <dl class="yos__stats" data-reveal style="--r:2">
-            <div><dt>años esculpiendo tortas</dt><dd>+11</dd></div>
+          <h2 class="head" id="yos-title" data-reveal>Hecha a mano.</h2>
+          <p class="statement" data-reveal style="--r:1">Yosbelys Alicandú es la artista multidisciplinaria que, junto con su equipo de profesionales en repostería, crea el arte con sabor a felicidad que Mocka nos trae.</p>
+          <p class="yos__more" data-reveal style="--r:2">Catorce años esculpiendo tortas: dinosaurios, animales, golosinas gigantes, platos de comida en pastel y figuras personalizadas. <strong class="sweet">Todo de dulce.</strong></p>
+          <dl class="yos__stats" data-reveal style="--r:3">
+            <div><dt>años esculpiendo tortas</dt><dd>+14</dd></div>
             <div><dt>seguidores en Instagram</dt><dd>+15 mil</dd></div>
-            <div><dt>premezclas: todo desde cero</dt><dd>0</dd></div>
+            <div><dt>moldes exactos ni premezclas: todo desde cero</dt><dd>0</dd></div>
           </dl>
         </div>
         <figure class="yos__pic" data-reveal style="--r:2">
-          <div class="capsule yos__frame"><img class="drift" src="assets/fotos/zombie-mano.webp" srcset="assets/fotos/sm/zombie-mano.webp 640w, assets/fotos/zombie-mano.webp 1200w" sizes="(min-width: 800px) 28vw, 80vw" width="1200" height="1412" alt="Mano de zombi modelada en azúcar saliendo de la tierra de chocolate sobre una torta" loading="lazy"></div>
-          <figcaption>Una mano de zombi, en azúcar, saliendo de la torta.</figcaption>
+          <div class="yos__frame"><img class="drift" src="assets/fotos/yos-filete.webp" srcset="assets/fotos/sm/yos-filete.webp 640w, assets/fotos/yos-filete.webp 1080w" sizes="(min-width: 800px) 30vw, 80vw" width="1080" height="1350" alt="Yosbelys Alicandú sonriendo con un corte de carne con hueso que en realidad es torta, junto a un cuchillo" loading="lazy"></div>
+          <figcaption>Un corte de carne con hueso… que también es torta.</figcaption>
         </figure>
+        <ul class="yos__cats" aria-label="Lo que esculpe Mocka">
+          <li data-reveal><a class="cat" href="#galeria" data-filter="esculpidas"><img src="assets/fotos/cat-dinos.webp" width="720" height="900" alt="" loading="lazy"><span class="cat__name">Dinosaurios</span></a></li>
+          <li data-reveal style="--r:1"><a class="cat" href="#galeria" data-filter="esculpidas"><img src="assets/fotos/cat-animales.webp" width="720" height="900" alt="" loading="lazy"><span class="cat__name">Animales</span></a></li>
+          <li data-reveal style="--r:2"><a class="cat" href="#galeria" data-filter="comida"><img src="assets/fotos/cat-golosinas.webp" width="720" height="900" alt="" loading="lazy"><span class="cat__name">Golosinas gigantes</span></a></li>
+          <li data-reveal style="--r:3"><a class="cat" href="#galeria" data-filter="comida"><img src="assets/fotos/cat-comida.webp" width="720" height="900" alt="" loading="lazy"><span class="cat__name">Platos de comida</span></a></li>
+          <li data-reveal style="--r:4"><a class="cat" href="#galeria" data-filter="infantiles"><img src="assets/fotos/cat-figuras.webp" width="720" height="900" alt="" loading="lazy"><span class="cat__name">Figuras personalizadas</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -137,20 +156,22 @@
         <img class="is-on" data-view="0" src="assets/fotos/tri-terminada.webp" srcset="assets/fotos/sm/tri-terminada.webp 640w, assets/fotos/tri-terminada.webp 1200w" sizes="(min-width: 900px) 46vw, 92vw" width="1200" height="1436" alt="Triceratops terminado: pintado a mano con aerógrafo en naranjas y cafés, con cuernos y escamas" loading="lazy">
         <img data-view="1" src="assets/fotos/tri-sin-pintar.webp" srcset="assets/fotos/sm/tri-sin-pintar.webp 640w, assets/fotos/tri-sin-pintar.webp 1200w" sizes="(min-width: 900px) 46vw, 92vw" width="1200" height="1438" alt="El triceratops recién esculpido en torta, blanco, antes de pintarlo" loading="lazy">
         <img data-view="2" src="assets/fotos/tri-perfil.webp" srcset="assets/fotos/sm/tri-perfil.webp 640w, assets/fotos/tri-perfil.webp 1200w" sizes="(min-width: 900px) 46vw, 92vw" width="1200" height="1436" alt="El triceratops de perfil sobre la mesa, con hojas de otoño" loading="lazy">
+        <img data-view="3" src="assets/fotos/tri-corte.webp" srcset="assets/fotos/sm/tri-corte.webp 640w, assets/fotos/tri-corte.webp 720w" sizes="(min-width: 900px) 46vw, 92vw" width="720" height="862" alt="Un cuchillo entra en la cabeza del triceratops: es torta de verdad" loading="lazy" style="object-position:50% 40%">
       </div>
       <div class="show__side">
         <div class="show__tabs" role="tablist" aria-label="Vistas del triceratops" data-reveal>
           <button role="tab" aria-selected="true" data-view="0">Terminada</button>
           <button role="tab" aria-selected="false" data-view="1">Sin pintar</button>
           <button role="tab" aria-selected="false" data-view="2">De perfil</button>
+          <button role="tab" aria-selected="false" data-view="3">El corte</button>
         </div>
         <div class="show__body">
           <h2 class="head" id="show-title" data-reveal>Un triceratops que se come</h2>
           <p data-reveal style="--r:1">Torta de naranja con semillas de amapola y relleno de ganache de chocolate semiamargo, esculpida entera en torta y pintada a mano con distintas técnicas. Uno de los proyectos favoritos de Mocka: un reto de principio a fin.</p>
           <dl class="show__facts" data-reveal style="--r:2">
             <div><dt>Bizcocho</dt><dd>Naranja y amapola</dd></div>
-            <div><dt>Relleno</dt><dd>Ganache semiamargo</dd></div>
-            <div><dt>Acabado</dt><dd>Pintado a mano</dd></div>
+            <div><dt>Relleno</dt><dd>Ganache de chocolate semiamargo</dd></div>
+            <div><dt>Acabado</dt><dd>Técnica de aerografía y pintura a mano</dd></div>
           </dl>
         </div>
         <div class="show__cells" data-reveal style="--r:3">
@@ -160,34 +181,96 @@
       </div>
     </section>
 
-    <section class="gal field-o" id="galeria" aria-labelledby="gal-title">
-      <div class="gal__text">
-        <h2 class="head" id="gal-title" data-reveal>Si lo imaginas, es torta</h2>
-        <p data-reveal style="--r:1">Cada semana sale de la mesa de Mocka una idea distinta, de la temporada de Halloween al fan de Lady Gaga.</p>
-        <ul class="gal__list" data-reveal style="--r:2">
-          <li><button type="button" data-slide="0" aria-pressed="true">Día de los muertos</button></li>
-          <li><button type="button" data-slide="1" aria-pressed="false">Zombi «horroroso»</button></li>
-          <li><button type="button" data-slide="2" aria-pressed="false">Bosque encantado</button></li>
-          <li><button type="button" data-slide="3" aria-pressed="false">Emma y su perro</button></li>
-          <li><button type="button" data-slide="4" aria-pressed="false">La hora del té</button></li>
-          <li><button type="button" data-slide="5" aria-pressed="false">Lady Gaga</button></li>
-          <li><button type="button" data-slide="6" aria-pressed="false">Dinos bebés</button></li>
-          <li><button type="button" data-slide="7" aria-pressed="false">Diplodocus</button></li>
-        </ul>
+    <section class="gary field-a" id="gary" aria-labelledby="gary-title">
+      <div class="gary__text">
+        <h2 class="head" id="gary-title" data-reveal>Gary de Zootopia para sorprender</h2>
+        <p data-reveal style="--r:1">Los papis de Manuelito tenían muchas ganas de hacerlo feliz con un pastel soñado de su personaje favorito de Zootopia 2: Gary, la serpiente. Todo un reto, ¡pero muy divertido!</p>
+        <p data-reveal style="--r:2">En torta de vainilla con galleta Oreo, tallada para dar forma a esta increíble creación, llena de texturas y efectos artísticos que resultan en dulces escamas azules, ojos muy expresivos y hasta su peculiar colmillo solitario, que no podía faltar.</p>
       </div>
-      <figure class="gal__frame" data-reveal style="--r:1">
-        <div class="gal__window capsule">
-          <img class="is-on" src="assets/fotos/catrina.webp" srcset="assets/fotos/sm/catrina.webp 640w, assets/fotos/catrina.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1430" alt="Torta negra de Día de los muertos con papel picado de colores, el nombre Beto, calavera y guitarra" loading="lazy">
-          <img src="assets/fotos/zombie.webp" srcset="assets/fotos/sm/zombie.webp 640w, assets/fotos/zombie.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1414" alt="Torta de zombi de dos pisos con ojos, heridas, huesos y una mano saliendo" loading="lazy">
-          <img src="assets/fotos/bosque.webp" srcset="assets/fotos/sm/bosque.webp 640w, assets/fotos/bosque.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1430" alt="Torta de chocolate con árboles secos, fantasmas, calabazas y hongos" loading="lazy">
-          <img src="assets/fotos/emma.webp" srcset="assets/fotos/sm/emma.webp 640w, assets/fotos/emma.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1398" alt="Torta con la cumpleañera Emma y su perro modelados en 3D y su nombre en letras rosadas" loading="lazy">
-          <img src="assets/fotos/te.webp" srcset="assets/fotos/sm/te.webp 640w, assets/fotos/te.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1600" alt="Torta abierta como un rincón con repisas de teteras, tazas, postres y muñecos" loading="lazy" style="object-position:50% 60%">
-          <img src="assets/fotos/gaga.webp" srcset="assets/fotos/sm/gaga.webp 640w, assets/fotos/gaga.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1600" alt="Torta roja con volantes de crema y una figura de Lady Gaga en su versión de Coachella" loading="lazy" style="object-position:50% 55%">
-          <img src="assets/fotos/dinos.webp" srcset="assets/fotos/sm/dinos.webp 640w, assets/fotos/dinos.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1388" alt="Torta azul de dinosaurios bebés con el cumpleañero disfrazado de dinosaurio" loading="lazy">
-          <img src="assets/fotos/diplodocus.webp" srcset="assets/fotos/sm/diplodocus.webp 640w, assets/fotos/diplodocus.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" width="1200" height="1370" alt="Torta blanca de dos pisos con textura de piedra, hojas y un diplodocus verde" loading="lazy">
-        </div>
-        <figcaption class="gal__caption" aria-live="polite">Diseño original y muy alegre, con calavera, papel picado y guitarra.</figcaption>
+      <figure class="gary__plate" data-reveal style="--r:1">
+        <img src="assets/fotos/gary.webp" width="544" height="984" alt="Torta de Gary, la serpiente de Zootopia 2: cuerpo enrollado de escamas azules, cuello alto, ojos amarillos y el nombre de Manuelito en la base" loading="lazy">
       </figure>
+      <div class="gary__side">
+        <dl class="gary__facts" data-reveal style="--r:2">
+          <div><dt>Bizcocho</dt><dd>Vainilla con Oreo</dd></div>
+          <div><dt>Relleno</dt><dd>Chocolate</dd></div>
+          <div><dt>Acabado</dt><dd>Técnica de aerografía y pintura a mano</dd></div>
+        </dl>
+        <div class="gary__cells" data-reveal style="--r:3">
+          <a class="button button--ink" href="https://wa.me/573006080239?text=Hola%20Mocka%2C%20vi%20la%20torta%20de%20Gary%20y%20quiero%20una%20de%20mi%20personaje%20favorito." data-wa><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Quiero mi personaje</a>
+          <a class="button button--light" href="#galeria">Ver más tortas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gal field-o" id="galeria" aria-labelledby="gal-title">
+      <div class="gal__head">
+        <h2 class="head" id="gal-title" data-reveal>Si lo imaginas, es torta</h2>
+        <p data-reveal style="--r:1">Trabajos reales, tal como salieron de la mesa de Mocka. Toca cualquier torta para verla en grande y pedir una así.</p>
+      </div>
+      <div class="gal__filters" role="group" aria-label="Filtrar la galería" data-reveal style="--r:1">
+        <button type="button" data-cat="todas" aria-pressed="true">Todas <span></span></button>
+        <button type="button" data-cat="esculpidas" aria-pressed="false">Esculpidas 3D <span></span></button>
+        <button type="button" data-cat="comida" aria-pressed="false">Comida y golosinas <span></span></button>
+        <button type="button" data-cat="infantiles" aria-pressed="false">Infantiles <span></span></button>
+        <button type="button" data-cat="tematicas" aria-pressed="false">Temáticas <span></span></button>
+        <button type="button" data-cat="celebraciones" aria-pressed="false">15 años y elegantes <span></span></button>
+      </div>
+      <ul class="gal__grid" data-grid>
+<!-- gal:start -->
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/gorila.webp" data-w="1080" data-h="1350" aria-label="Gorila: ver en grande"><img src="assets/obras/sm/gorila.webp" width="600" height="750" alt="Tallado en torta, junto a Yosbelys. Fue toda una sensación." loading="lazy" decoding="async"><span class="tile__name">Gorila</span><span class="tile__line">Tallado en torta, junto a Yosbelys. Fue toda una sensación.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/paella.webp" data-w="1080" data-h="1231" aria-label="Paella: ver en grande"><img src="assets/obras/sm/paella.webp" width="600" height="750" alt="Vainilla y naranja; cada grano y el pulpo, en azúcar." loading="lazy" decoding="async"><span class="tile__name">Paella</span><span class="tile__line">Vainilla y naranja; cada grano y el pulpo, en azúcar.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/stitch.webp" data-w="1200" data-h="1472" aria-label="Stitch: ver en grande"><img src="assets/obras/sm/stitch.webp" width="600" height="750" alt="El favorito de muchos, hecho a mano." loading="lazy" decoding="async"><span class="tile__name">Stitch</span><span class="tile__line">El favorito de muchos, hecho a mano.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/stranger.webp" data-w="1200" data-h="1325" aria-label="Stranger Things: ver en grande"><img src="assets/obras/sm/stranger.webp" width="600" height="750" alt="Un Demogorgon emerge entre waffles y luces." loading="lazy" decoding="async"><span class="tile__name">Stranger Things</span><span class="tile__line">Un Demogorgon emerge entre waffles y luces.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/huevo-jurasico.webp" data-w="1200" data-h="1200" aria-label="Huevo jurásico: ver en grande"><img src="assets/obras/sm/huevo-jurasico.webp" width="600" height="750" alt="Cubierta rasgada, un ojo que se asoma y garras de azúcar." loading="lazy" decoding="async"><span class="tile__name">Huevo jurásico</span><span class="tile__line">Cubierta rasgada, un ojo que se asoma y garras de azúcar.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/mercado.webp" data-w="1200" data-h="1364" aria-label="Mercado saludable: ver en grande"><img src="assets/obras/sm/mercado.webp" width="600" height="750" alt="Bolsa ecológica, vegetales y su green shake. Es torta." loading="lazy" decoding="async"><span class="tile__name">Mercado saludable</span><span class="tile__line">Bolsa ecológica, vegetales y su green shake. Es torta.</span></button></li>
+        <li class="tile" data-cat="celebraciones"><button type="button" data-full="assets/obras/rose.webp" data-w="1200" data-h="1601" aria-label="Rose vintage: ver en grande"><img src="assets/obras/sm/rose.webp" width="600" height="750" alt="Flores en pastillaje e inicial pintada a mano." loading="lazy" decoding="async"><span class="tile__name">Rose vintage</span><span class="tile__line">Flores en pastillaje e inicial pintada a mano.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/ojo.webp" data-w="1080" data-h="1080" aria-label="Ojo anatómico: ver en grande"><img src="assets/obras/sm/ojo.webp" width="600" height="750" alt="Por fuera y en corte, con cada vena pintada a mano." loading="lazy" decoding="async"><span class="tile__name">Ojo anatómico</span><span class="tile__line">Por fuera y en corte, con cada vena pintada a mano.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/optimus.webp" data-w="1200" data-h="1425" aria-label="Optimus Prime: ver en grande"><img src="assets/obras/sm/optimus.webp" width="600" height="750" alt="Tres pisos y el casco, todo comestible." loading="lazy" decoding="async"><span class="tile__name">Optimus Prime</span><span class="tile__line">Tres pisos y el casco, todo comestible.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/muertos.webp" data-w="1200" data-h="1430" aria-label="Día de los muertos: ver en grande"><img src="assets/obras/sm/muertos.webp" width="600" height="750" alt="Calavera, papel picado y guitarra, muy alegre." loading="lazy" decoding="async"><span class="tile__name">Día de los muertos</span><span class="tile__line">Calavera, papel picado y guitarra, muy alegre.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/cochino.webp" data-w="1080" data-h="1350" aria-label="Cabeza de cochino: ver en grande"><img src="assets/obras/sm/cochino.webp" width="600" height="750" alt="Por donde se le mire, no parece pastel." loading="lazy" decoding="async"><span class="tile__name">Cabeza de cochino</span><span class="tile__line">Por donde se le mire, no parece pastel.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/hogwarts.webp" data-w="1200" data-h="1364" aria-label="Hogwarts: ver en grande"><img src="assets/obras/sm/hogwarts.webp" width="600" height="750" alt="Varita, carta y snitch dorada. Todo se come." loading="lazy" decoding="async"><span class="tile__name">Hogwarts</span><span class="tile__line">Varita, carta y snitch dorada. Todo se come.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/greca.webp" data-w="1080" data-h="1080" aria-label="Greca de café: ver en grande"><img src="assets/obras/sm/greca.webp" width="600" height="750" alt="Torta de café tallada, con un girasol pintado a mano." loading="lazy" decoding="async"><span class="tile__name">Greca de café</span><span class="tile__line">Torta de café tallada, con un girasol pintado a mano.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/zootopia.webp" data-w="1200" data-h="1306" aria-label="Judy y Nick: ver en grande"><img src="assets/obras/sm/zootopia.webp" width="600" height="750" alt="Zootopia con zanahorias y donas." loading="lazy" decoding="async"><span class="tile__name">Judy y Nick</span><span class="tile__line">Zootopia con zanahorias y donas.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/kpop.webp" data-w="1200" data-h="1283" aria-label="K-Pop Demon Hunters: ver en grande"><img src="assets/obras/sm/kpop.webp" width="600" height="750" alt="Estilo kawaii para los 7 años de Paulina." loading="lazy" decoding="async"><span class="tile__name">K-Pop Demon Hunters</span><span class="tile__line">Estilo kawaii para los 7 años de Paulina.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/virgen.webp" data-w="1080" data-h="1350" aria-label="Virgen del Valle: ver en grande"><img src="assets/obras/sm/virgen.webp" width="600" height="750" alt="Marmoleada con crema de café; parece alfarería." loading="lazy" decoding="async"><span class="tile__name">Virgen del Valle</span><span class="tile__line">Marmoleada con crema de café; parece alfarería.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/calabaza.webp" data-w="1200" data-h="1600" aria-label="Calabaza tallada: ver en grande"><img src="assets/obras/sm/calabaza.webp" width="600" height="750" alt="Vainilla y limón, rellena de pie de limón." loading="lazy" decoding="async"><span class="tile__name">Calabaza tallada</span><span class="tile__line">Vainilla y limón, rellena de pie de limón.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/exploding.webp" data-w="1200" data-h="1335" aria-label="Exploding Kittens: ver en grande"><img src="assets/obras/sm/exploding.webp" width="600" height="750" alt="La caja del juego, las cartas y el gatito, en torta." loading="lazy" decoding="async"><span class="tile__name">Exploding Kittens</span><span class="tile__line">La caja del juego, las cartas y el gatito, en torta.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/queso.webp" data-w="1080" data-h="1350" aria-label="Queso de Tom y Jerry: ver en grande"><img src="assets/obras/sm/queso.webp" width="600" height="750" alt="Marmoleada y rellena de crema de chocolate." loading="lazy" decoding="async"><span class="tile__name">Queso de Tom y Jerry</span><span class="tile__line">Marmoleada y rellena de crema de chocolate.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/safari.webp" data-w="1200" data-h="1317" aria-label="Safari bebé: ver en grande"><img src="assets/obras/sm/safari.webp" width="600" height="750" alt="León, tigre, jirafa y elefante modelados en fondant." loading="lazy" decoding="async"><span class="tile__name">Safari bebé</span><span class="tile__line">León, tigre, jirafa y elefante modelados en fondant.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/numberblocks.webp" data-w="1200" data-h="1286" aria-label="Numberblocks: ver en grande"><img src="assets/obras/sm/numberblocks.webp" width="600" height="750" alt="Y por dentro, una masa arcoíris." loading="lazy" decoding="async"><span class="tile__name">Numberblocks</span><span class="tile__line">Y por dentro, una masa arcoíris.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/tequeno.webp" data-w="1080" data-h="1350" aria-label="Tequeño gigante: ver en grande"><img src="assets/obras/sm/tequeno.webp" width="600" height="750" alt="Un homenaje dulce a la fiesta venezolana." loading="lazy" decoding="async"><span class="tile__name">Tequeño gigante</span><span class="tile__line">Un homenaje dulce a la fiesta venezolana.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/zombi.webp" data-w="1200" data-h="1414" aria-label="Zombi «horroroso»: ver en grande"><img src="assets/obras/sm/zombi.webp" width="600" height="750" alt="La petición fue «que se vea horrorosa». Y así quedó." loading="lazy" decoding="async"><span class="tile__name">Zombi «horroroso»</span><span class="tile__line">La petición fue «que se vea horrorosa». Y así quedó.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/terror.webp" data-w="1200" data-h="1449" aria-label="De terror: ver en grande"><img src="assets/obras/sm/terror.webp" width="600" height="750" alt="Vidrios de caramelo y chorreados rojos." loading="lazy" decoding="async"><span class="tile__name">De terror</span><span class="tile__line">Vidrios de caramelo y chorreados rojos.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/bosque.webp" data-w="1200" data-h="1430" aria-label="Bosque encantado: ver en grande"><img src="assets/obras/sm/bosque.webp" width="600" height="750" alt="Chocolatoso, con fantasmitas, calabazas y hongos." loading="lazy" decoding="async"><span class="tile__name">Bosque encantado</span><span class="tile__line">Chocolatoso, con fantasmitas, calabazas y hongos.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/te.webp" data-w="1200" data-h="1600" aria-label="La hora del té: ver en grande"><img src="assets/obras/sm/te.webp" width="600" height="750" alt="Un rincón con teteras, tazas y postres dentro de la torta." loading="lazy" decoding="async"><span class="tile__name">La hora del té</span><span class="tile__line">Un rincón con teteras, tazas y postres dentro de la torta.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/gaga.webp" data-w="1200" data-h="1600" aria-label="Lady Gaga: ver en grande"><img src="assets/obras/sm/gaga.webp" width="600" height="750" alt="Versión Coachella 2025, para los little monsters." loading="lazy" decoding="async"><span class="tile__name">Lady Gaga</span><span class="tile__line">Versión Coachella 2025, para los little monsters.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/patos.webp" data-w="1200" data-h="1259" aria-label="Aventura de patos: ver en grande"><img src="assets/obras/sm/patos.webp" width="600" height="750" alt="Muy colorida, para los 2 años de Dominic." loading="lazy" decoding="async"><span class="tile__name">Aventura de patos</span><span class="tile__line">Muy colorida, para los 2 años de Dominic.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/pooh.webp" data-w="1200" data-h="1272" aria-label="Winnie Pooh: ver en grande"><img src="assets/obras/sm/pooh.webp" width="600" height="750" alt="Drip de chocolate, abejitas y panales." loading="lazy" decoding="async"><span class="tile__name">Winnie Pooh</span><span class="tile__line">Drip de chocolate, abejitas y panales.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/osito.webp" data-w="1200" data-h="1600" aria-label="Osito de azúcar: ver en grande"><img src="assets/obras/sm/osito.webp" width="600" height="750" alt="Tonos pastel y bombones pintados en dorado." loading="lazy" decoding="async"><span class="tile__name">Osito de azúcar</span><span class="tile__line">Tonos pastel y bombones pintados en dorado.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/minecraft.webp" data-w="1200" data-h="1600" aria-label="Minecraft: ver en grande"><img src="assets/obras/sm/minecraft.webp" width="600" height="750" alt="Steve, creepers y bloques, todo en azúcar." loading="lazy" decoding="async"><span class="tile__name">Minecraft</span><span class="tile__line">Steve, creepers y bloques, todo en azúcar.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/dinos.webp" data-w="1200" data-h="1388" aria-label="Dinos bebés: ver en grande"><img src="assets/obras/sm/dinos.webp" width="600" height="750" alt="Torta y cake pops a juego para el cumpleañero." loading="lazy" decoding="async"><span class="tile__name">Dinos bebés</span><span class="tile__line">Torta y cake pops a juego para el cumpleañero.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/hallaca.webp" data-w="1080" data-h="1350" aria-label="Hallaca navideña: ver en grande"><img src="assets/obras/sm/hallaca.webp" width="600" height="750" alt="Bien llenita de guiso… y esponjosa por dentro." loading="lazy" decoding="async"><span class="tile__name">Hallaca navideña</span><span class="tile__line">Bien llenita de guiso… y esponjosa por dentro.</span></button></li>
+        <li class="tile" data-cat="celebraciones"><button type="button" data-full="assets/obras/corazon.webp" data-w="1200" data-h="1200" aria-label="Corazón vintage: ver en grande"><img src="assets/obras/sm/corazon.webp" width="600" height="750" alt="Crema con boquillas y nombre en acrílico." loading="lazy" decoding="async"><span class="tile__name">Corazón vintage</span><span class="tile__line">Crema con boquillas y nombre en acrílico.</span></button></li>
+        <li class="tile" data-cat="celebraciones"><button type="button" data-full="assets/obras/princesa.webp" data-w="1200" data-h="1200" aria-label="Primer año: ver en grande"><img src="assets/obras/sm/princesa.webp" width="600" height="750" alt="Margaritas y una bebé modelada en azúcar." loading="lazy" decoding="async"><span class="tile__name">Primer año</span><span class="tile__line">Margaritas y una bebé modelada en azúcar.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/triceratops.webp" data-w="1200" data-h="1437" aria-label="Triceratops: ver en grande"><img src="assets/obras/sm/triceratops.webp" width="600" height="750" alt="Naranja y amapola con ganache semiamargo, esculpido y pintado a mano." loading="lazy" decoding="async"><span class="tile__name">Triceratops</span><span class="tile__line">Naranja y amapola con ganache semiamargo, esculpido y pintado a mano.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/elefanta.webp" data-w="1080" data-h="1350" aria-label="Elefanta Renatta: ver en grande"><img src="assets/obras/sm/elefanta.webp" width="600" height="750" alt="Chocolate con crema de chocolate, tallada e ilustrada a mano." loading="lazy" decoding="async"><span class="tile__name">Elefanta Renatta</span><span class="tile__line">Chocolate con crema de chocolate, tallada e ilustrada a mano.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/michi.webp" data-w="1080" data-h="1350" aria-label="Pancho, el michi: ver en grande"><img src="assets/obras/sm/michi.webp" width="600" height="750" alt="Con bigotes de nylon y flores, para el gato de Rosa." loading="lazy" decoding="async"><span class="tile__name">Pancho, el michi</span><span class="tile__line">Con bigotes de nylon y flores, para el gato de Rosa.</span></button></li>
+        <li class="tile" data-cat="esculpidas"><button type="button" data-full="assets/obras/gengar.webp" data-w="1200" data-h="1288" aria-label="Gengar zombi: ver en grande"><img src="assets/obras/sm/gengar.webp" width="600" height="750" alt="Una versión poseída del Gengar Gigamax para Halloween." loading="lazy" decoding="async"><span class="tile__name">Gengar zombi</span><span class="tile__line">Una versión poseída del Gengar Gigamax para Halloween.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/chocoramo.webp" data-w="1200" data-h="1445" aria-label="Chocoramo gigante: ver en grande"><img src="assets/obras/sm/chocoramo.webp" width="600" height="750" alt="La versión XL del dulce favorito del cumpleañero." loading="lazy" decoding="async"><span class="tile__name">Chocoramo gigante</span><span class="tile__line">La versión XL del dulce favorito del cumpleañero.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/parrilla.webp" data-w="1080" data-h="1253" aria-label="Parrilla: ver en grande"><img src="assets/obras/sm/parrilla.webp" width="600" height="750" alt="Filete, pollo y vegetales con aerografía y pintura a mano." loading="lazy" decoding="async"><span class="tile__name">Parrilla</span><span class="tile__line">Filete, pollo y vegetales con aerografía y pintura a mano.</span></button></li>
+        <li class="tile" data-cat="comida"><button type="button" data-full="assets/obras/hamburguesa.webp" data-w="1200" data-h="1200" aria-label="Hamburguesa con papas: ver en grande"><img src="assets/obras/sm/hamburguesa.webp" width="600" height="750" alt="Clásica, doble carne o con tocineta: como la sueñes." loading="lazy" decoding="async"><span class="tile__name">Hamburguesa con papas</span><span class="tile__line">Clásica, doble carne o con tocineta: como la sueñes.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/principito.webp" data-w="1200" data-h="1242" aria-label="El Principito: ver en grande"><img src="assets/obras/sm/principito.webp" width="600" height="750" alt="El primer añito de Luca, con su rosa y su luna." loading="lazy" decoding="async"><span class="tile__name">El Principito</span><span class="tile__line">El primer añito de Luca, con su rosa y su luna.</span></button></li>
+        <li class="tile" data-cat="infantiles"><button type="button" data-full="assets/obras/emma.webp" data-w="1200" data-h="1398" aria-label="Emma y su perro: ver en grande"><img src="assets/obras/sm/emma.webp" width="600" height="750" alt="Ella y su compañero de cuatro patas, todo comestible." loading="lazy" decoding="async"><span class="tile__name">Emma y su perro</span><span class="tile__line">Ella y su compañero de cuatro patas, todo comestible.</span></button></li>
+        <li class="tile" data-cat="tematicas"><button type="button" data-full="assets/obras/dnd.webp" data-w="1200" data-h="1354" aria-label="Dungeons &amp; Dragons: ver en grande"><img src="assets/obras/sm/dnd.webp" width="600" height="750" alt="Un dado de 20 caras y un dragón esculpido a mano." loading="lazy" decoding="async"><span class="tile__name">Dungeons &amp; Dragons</span><span class="tile__line">Un dado de 20 caras y un dragón esculpido a mano.</span></button></li>
+        <li class="tile" data-cat="celebraciones"><button type="button" data-full="assets/obras/romantico.webp" data-w="1200" data-h="1356" aria-label="Romántico azul: ver en grande"><img src="assets/obras/sm/romantico.webp" width="600" height="750" alt="Rosas blancas y azules para los 15 de Cata." loading="lazy" decoding="async"><span class="tile__name">Romántico azul</span><span class="tile__line">Rosas blancas y azules para los 15 de Cata.</span></button></li>
+        <li class="tile" data-cat="celebraciones"><button type="button" data-full="assets/obras/diplodocus.webp" data-w="1200" data-h="1370" aria-label="Diplodocus minimalista: ver en grande"><img src="assets/obras/sm/diplodocus.webp" width="600" height="750" alt="Crema con textura de piedra y huellas." loading="lazy" decoding="async"><span class="tile__name">Diplodocus minimalista</span><span class="tile__line">Crema con textura de piedra y huellas.</span></button></li>
+<!-- gal:end -->
+      </ul>
+      <div class="gal__foot">
+        <button class="button button--ink gal__more" type="button" data-more>Ver todas las tortas</button>
+        <a class="link gal__ig" href="https://www.instagram.com/mockapasteleria/" rel="noopener">Más en Instagram @mockapasteleria</a>
+      </div>
     </section>
 
     <section class="how field-c" id="como" aria-labelledby="how-title">
@@ -217,51 +300,98 @@
       </ol>
     </section>
 
+    <section class="rev" id="opiniones" aria-labelledby="rev-title">
+      <figure class="rev__pic" data-reveal>
+        <img src="assets/fotos/rosa-pancho.webp" srcset="assets/fotos/sm/rosa-pancho.webp 640w, assets/fotos/rosa-pancho.webp 1080w" sizes="(min-width: 900px) 40vw, 92vw" width="1080" height="1350" alt="Rosa sonríe con Pancho, su gato, en brazos, junto a la torta con un gatito modelado igual a él" loading="lazy">
+        <figcaption>Rosa, Pancho y su torta: el michi de azúcar es él.</figcaption>
+      </figure>
+      <div class="rev__body">
+        <h2 class="head" id="rev-title" data-reveal>Lo que dicen quienes ya la partieron</h2>
+        <div class="rev__scores" data-reveal style="--r:1">
+          <a class="score" href="https://www.google.com/maps/search/?api=1&amp;query=Mocka+Pasteler%C3%ADa%2C+Carrera+16+%2335-56%2C+Teusaquillo%2C+Bogot%C3%A1" rel="noopener">
+            <strong class="score__num">4,6</strong>
+            <span class="score__stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="half"><use href="#i-star"/></svg></span>
+            <span class="score__what">50 opiniones en Google</span>
+          </a>
+          <a class="score" href="https://www.facebook.com/mockapasteleria/reviews" rel="noopener">
+            <strong class="score__num">94&nbsp;%</strong>
+            <span class="score__what">la recomienda en Facebook, de 216 opiniones</span>
+          </a>
+        </div>
+        <blockquote class="rev__main" data-reveal style="--r:2">
+          <p>«El pastillaje y la decoración eran tan bonitos que la cumpleañera no quería partir la torta.»</p>
+          <footer>Luis Gabriel C., por su torta en forma de casete · Google</footer>
+        </blockquote>
+        <ul class="rev__grid">
+          <li data-reveal><p>«Me dieron infinidad de posibilidades de modelos, sabores y combinaciones. El ponqué quedó espectacular y delicioso.»</p><span>Mario Alejandro J. · Google</span></li>
+          <li data-reveal style="--r:1"><p>«Yo he pedido tortas para distintas ocasiones especiales y en todas les doy 10/10.»</p><span>Diana M. · Google</span></li>
+          <li data-reveal style="--r:2"><p>«Una delicia para la vista y el paladar. Hasta quien entrega el despacho es súper amable.»</p><span>Kristell H. · Google</span></li>
+          <li data-reveal style="--r:3"><p>«Los niños encantados, y la torta no estaba demasiado dulce: punto a favor.»</p><span>Johanna U. · Google</span></li>
+        </ul>
+        <a class="link rev__all" href="https://www.google.com/maps/search/?api=1&amp;query=Mocka+Pasteler%C3%ADa%2C+Carrera+16+%2335-56%2C+Teusaquillo%2C+Bogot%C3%A1" rel="noopener">Leer todas las opiniones en Google</a>
+      </div>
+    </section>
+
     <section class="menu field-k" id="carta" aria-labelledby="menu-title">
       <div class="menu__intro">
         <h2 class="head" id="menu-title" data-reveal>La carta</h2>
         <p data-reveal style="--r:1">Cada pedido se cotiza por WhatsApp según el tamaño y el detalle. Mocka se adapta a tu presupuesto: la decoración en papelería fina sale más económica y queda muy linda.</p>
       </div>
 
+      <aside class="season" data-season hidden aria-labelledby="season-title">
+        <img class="season__pic" src="assets/fotos/temporada-navidad.webp" width="640" height="800" alt="Una mano pinta con pincel el brownie en forma de árbol de Navidad, decorado con Santa, un muñeco de nieve y un reno" loading="lazy">
+        <div class="season__text">
+          <h3 class="lead" id="season-title">Navidad en Mocka</h3>
+          <p>El brownie árbol pintado a mano, la torta negra envinada con frutas confitadas y las cajas de cupcakes navideños, para la cena o para regalar. En diciembre la agenda se llena: pide con tiempo.</p>
+          <a class="button button--ink" href="https://wa.me/573006080239?text=Hola%20Mocka%2C%20quiero%20hacer%20un%20pedido%20para%20Navidad." data-wa><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Pedir para Navidad</a>
+        </div>
+      </aside>
+
       <div class="menu__cat">
-        <div class="menu__head"><h3 class="lead">Tortas</h3><span>6 estilos</span></div>
-        <ul class="menu__items">
-          <li class="item" data-reveal><img class="item__pic" src="assets/recortes/sm/triceratops.webp" alt="" width="480" height="368" loading="lazy">
-            <div><p class="item__line"><strong>Esculpida en 3D</strong><a class="item__ask link" href="#pedir" data-pick="Torta esculpida en 3D" aria-label="Pedir: Torta esculpida en 3D">Pedir</a></p>
-            <p class="item__desc">La torta entera toma la forma: una cabeza de dinosaurio, un animal, un objeto.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic" src="assets/recortes/sm/catrina.webp" alt="" width="480" height="649" loading="lazy">
-            <div><p class="item__line"><strong>Temática</strong><a class="item__ask link" href="#pedir" data-pick="Torta temática" aria-label="Pedir: Torta temática">Pedir</a></p>
-            <p class="item__desc">Halloween, Día de los muertos, tu serie o tu artista favorito.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic" src="assets/recortes/sm/dinos.webp" alt="" width="480" height="714" loading="lazy">
-            <div><p class="item__line"><strong>Infantil</strong><a class="item__ask link" href="#pedir" data-pick="Torta infantil" aria-label="Pedir: Torta infantil">Pedir</a></p>
-            <p class="item__desc">El personaje favorito con el nombre y la edad del cumpleañero.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic" src="assets/recortes/sm/emma.webp" alt="" width="480" height="535" loading="lazy">
-            <div><p class="item__line"><strong>Retrato comestible</strong><a class="item__ask link" href="#pedir" data-pick="Torta con retrato comestible" aria-label="Pedir: Torta con retrato comestible">Pedir</a></p>
-            <p class="item__desc">La persona, su mascota y sus cosas favoritas, modeladas en 3D.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic item__pic--photo" src="assets/fotos/sm/quince.webp" alt="" width="150" height="150" loading="lazy">
-            <div><p class="item__line"><strong>Quince años</strong><a class="item__ask link" href="#pedir" data-pick="Torta de 15 años" aria-label="Pedir: Torta de 15 años">Pedir</a></p>
-            <p class="item__desc">Pisos, flores de azúcar y su inicial, en los colores de la quinceañera.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic item__pic--photo" src="assets/fotos/sm/diplodocus.webp" alt="" width="640" height="731" loading="lazy">
-            <div><p class="item__line"><strong>Minimalista</strong><a class="item__ask link" href="#pedir" data-pick="Torta minimalista" aria-label="Pedir: Torta minimalista">Pedir</a></p>
-            <p class="item__desc">Crema con textura y una sola figura protagonista, como el diplodocus.</p></div></li>
+        <div class="menu__head"><h3 class="lead">Tortas</h3><span>8 estilos</span></div>
+        <ul class="menu__cards">
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-esculpida.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Esculpida en 3D</strong><a class="card__ask link" href="#pedir" data-pick="Torta esculpida en 3D" aria-label="Pedir: Torta esculpida en 3D">Pedir</a></p>
+            <p class="card__desc">La torta entera toma la forma: un dinosaurio, un animal, un personaje.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-comida.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Comida y golosinas</strong><a class="card__ask link" href="#pedir" data-pick="Torta en forma de comida o golosina" aria-label="Pedir: Torta en forma de comida o golosina">Pedir</a></p>
+            <p class="card__desc">Una hamburguesa, una parrilla, un Chocoramo gigante… y todo es torta.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-tematica.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Temática</strong><a class="card__ask link" href="#pedir" data-pick="Torta temática" aria-label="Pedir: Torta temática">Pedir</a></p>
+            <p class="card__desc">Halloween, Día de los muertos, tu serie, tu juego o tu artista favorito.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-infantil.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Infantil</strong><a class="card__ask link" href="#pedir" data-pick="Torta infantil" aria-label="Pedir: Torta infantil">Pedir</a></p>
+            <p class="card__desc">El personaje favorito con el nombre y la edad del cumpleañero.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-retrato.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Retrato comestible</strong><a class="card__ask link" href="#pedir" data-pick="Torta con retrato comestible" aria-label="Pedir: Torta con retrato comestible">Pedir</a></p>
+            <p class="card__desc">La persona o su mascota, modeladas en 3D, como Pancho el michi.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-quince.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Quince años</strong><a class="card__ask link" href="#pedir" data-pick="Torta de 15 años" aria-label="Pedir: Torta de 15 años">Pedir</a></p>
+            <p class="card__desc">Pisos, flores de azúcar y su inicial, en los colores de la quinceañera.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-bodas.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Bodas y comuniones</strong><a class="card__ask link" href="#pedir" data-pick="Torta de boda o comunión" aria-label="Pedir: Torta de boda o comunión">Pedir</a></p>
+            <p class="card__desc">Diseños elegantes para el matrimonio, la primera comunión o el bautizo.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-minimalista.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Minimalista</strong><a class="card__ask link" href="#pedir" data-pick="Torta minimalista" aria-label="Pedir: Torta minimalista">Pedir</a></p>
+            <p class="card__desc">Crema con textura y una sola figura protagonista, como el diplodocus.</p></li>
         </ul>
       </div>
 
       <div class="menu__cat">
         <div class="menu__head"><h3 class="lead">Para la mesa</h3><span>4 detalles</span></div>
-        <ul class="menu__items">
-          <li class="item" data-reveal><img class="item__pic" src="assets/recortes/sm/cupcake-bruja.webp" alt="" width="480" height="475" loading="lazy">
-            <div><p class="item__line"><strong>Cupcakes</strong><a class="item__ask link" href="#pedir" data-pick="Cupcakes" aria-label="Pedir: Cupcakes">Pedir</a></p>
-            <p class="item__desc">Decorados por temporada: brujas, fantasmas y lápidas para Halloween.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic" src="assets/recortes/sm/cakepops.webp" alt="" width="480" height="505" loading="lazy">
-            <div><p class="item__line"><strong>Cake pops</strong><a class="item__ask link" href="#pedir" data-pick="Cake pops" aria-label="Pedir: Cake pops">Pedir</a></p>
-            <p class="item__desc">En palito, con lazo y a juego con la torta de la fiesta.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic item__pic--photo" src="assets/fotos/sm/topper-conejo.webp" alt="" width="150" height="150" loading="lazy">
-            <div><p class="item__line"><strong>Cake toppers</strong><a class="item__ask link" href="#pedir" data-pick="Cake topper" aria-label="Pedir: Cake topper">Pedir</a></p>
-            <p class="item__desc">Figuras modeladas, como un conejito piloto, o discos con el nombre para coronar la torta.</p></div></li>
-          <li class="item" data-reveal><img class="item__pic item__pic--photo" src="assets/fotos/sm/antojos.webp" alt="" width="150" height="150" loading="lazy">
-            <div><p class="item__line"><strong>Antojos y brownies</strong><a class="item__ask link" href="#pedir" data-pick="Antojos Mocka" aria-label="Pedir: Antojos Mocka">Pedir</a></p>
-            <p class="item__desc">Cheesecake de frutos rojos, brownies y postres para el antojo o para regalar.</p></div></li>
+        <ul class="menu__cards">
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-cupcakes.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Cupcakes</strong><a class="card__ask link" href="#pedir" data-pick="Cupcakes" aria-label="Pedir: Cupcakes">Pedir</a></p>
+            <p class="card__desc">Decorados por temporada: brujas, fantasmas y lápidas para Halloween.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-cakepops.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Cake pops</strong><a class="card__ask link" href="#pedir" data-pick="Cake pops" aria-label="Pedir: Cake pops">Pedir</a></p>
+            <p class="card__desc">En palito, con lazo y a juego con la torta de la fiesta.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-toppers.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Cake toppers</strong><a class="card__ask link" href="#pedir" data-pick="Cake topper" aria-label="Pedir: Cake topper">Pedir</a></p>
+            <p class="card__desc">Figuras modeladas y coloreadas a mano, como la conejita piloto.</p></li>
+          <li class="card" data-reveal><img class="card__pic" src="assets/fotos/carta-brownies.webp" width="640" height="800" alt="" loading="lazy">
+            <p class="card__line"><strong>Brownies y antojos</strong><a class="card__ask link" href="#pedir" data-pick="Antojos Mocka" aria-label="Pedir: Brownies y antojos">Pedir</a></p>
+            <p class="card__desc">Brownies decorados, cheesecake de frutos rojos y postres para regalar.</p></li>
         </ul>
       </div>
 
@@ -269,11 +399,11 @@
         <div class="menu__head"><h3 class="lead">Cómo se decora</h3><span>6 técnicas</span></div>
         <ul class="menu__techs">
           <li data-reveal><strong>Figura en 3D comestible</strong> Modelada a mano, del personaje al perro de la casa.</li>
+          <li data-reveal><strong>Aerografía y pintura a mano</strong> Sombras, escamas y texturas, como en Gary y el triceratops.</li>
           <li data-reveal><strong>Papel de azúcar</strong> Personajes y fotos impresos, listos para comer.</li>
           <li data-reveal><strong>Papelería fina</strong> Toppers y torres de papel: la opción más económica.</li>
-          <li data-reveal><strong>Fondant</strong> Huesitos, huellas, letras y piezas con volumen.</li>
-          <li data-reveal><strong>Crema con textura</strong> Tintura y relieve sobre la crema, como piedra.</li>
-          <li data-reveal><strong>Chocolatinas y sprinkles</strong> Para el remate goloso.</li>
+          <li data-reveal><strong>Fondant y pastillaje</strong> Huesitos, flores, letras y piezas con volumen.</li>
+          <li data-reveal><strong>Crema con textura</strong> Boquillas, tintura y relieve sobre la crema, como piedra.</li>
         </ul>
       </div>
     </section>
@@ -283,7 +413,7 @@
       <div class="faq__list">
         <details name="faq" open data-reveal>
           <summary>¿Con cuánta anticipación hago el pedido?</summary>
-          <p>Lo antes que puedas. Cada torta se hace desde cero y a mano, y una esculpida toma más tiempo que una sencilla. Escribe con la fecha de tu evento y Mocka te confirma si alcanza.</p>
+          <p>Mocka recomienda pedir con al menos tres días de anticipación, y con más tiempo si es una torta esculpida o de varios pisos: cada una se hace desde cero y a mano. Escribe con la fecha de tu evento y te confirman si alcanza.</p>
         </details>
         <details name="faq" data-reveal>
           <summary>¿Cuánto cuesta una torta?</summary>
@@ -295,15 +425,19 @@
         </details>
         <details name="faq" data-reveal>
           <summary>¿De qué sabor son?</summary>
-          <p>Las tortas se hacen frescas, esponjosas, con mantequilla y sin premezclas, con sabores que no empalagan. El triceratops, por ejemplo, era de naranja con amapola y ganache semiamargo. Pregunta por los sabores del momento.</p>
+          <p>Las tortas se hacen frescas, esponjosas y sin premezclas, con sabores que no empalagan. El triceratops era de naranja con amapola y ganache semiamargo; Gary, de vainilla con galleta Oreo y relleno de chocolate. También hay vainilla y limón con pie de limón, chocolate, marmoleada o con crema de café. Pregunta por los sabores del momento.</p>
         </details>
         <details name="faq" data-reveal>
           <summary>¿Me hacen una idea muy rara?</summary>
           <p>Es lo que más disfrutan. Un cliente pidió una torta que se viera horrorosa para Halloween y así se hizo. Manda tu referencia o tu idea, aunque sea un dibujo.</p>
         </details>
         <details name="faq" data-reveal>
-          <summary>¿Dónde están y cómo pido?</summary>
-          <p>Mocka está en Bogotá y los pedidos se hacen por WhatsApp al 300 608 0239. Por ese mismo chat se coordina todo el pedido.</p>
+          <summary>¿Hacen domicilios?</summary>
+          <p>Sí, en Bogotá. El domicilio se coordina por WhatsApp junto con tu pedido, o puedes recogerlo en la pastelería, en Teusaquillo.</p>
+        </details>
+        <details name="faq" data-reveal>
+          <summary>¿Dónde están y en qué horario?</summary>
+          <p>En la <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Mocka+Pasteler%C3%ADa%2C+Carrera+16+%2335-56%2C+Teusaquillo%2C+Bogot%C3%A1" rel="noopener">Carrera 16 # 35-56, Teusaquillo, Bogotá</a>. Atienden de lunes a viernes de 8:00 a. m. a 4:30 p. m. y los sábados de 9:00 a. m. a 12:00 m. Los pedidos se hacen por WhatsApp al 300 608 0239.</p>
         </details>
         <details name="faq" data-reveal>
           <summary>¿Yos Art da clases?</summary>
@@ -366,15 +500,20 @@
       <ul class="foot__links">
         <li><a class="link" href="#triceratops">Tortas 3D</a></li>
         <li><a class="link" href="#galeria">Galería</a></li>
-        <li><a class="link" href="#como">Cómo se hace</a></li>
+        <li><a class="link" href="#opiniones">Opiniones</a></li>
         <li><a class="link" href="#carta">La carta</a></li>
         <li><a class="link" href="#preguntas">Preguntas</a></li>
       </ul>
       <ul class="foot__links">
         <li><a class="link" href="https://wa.me/573006080239" data-wa>WhatsApp 300 608 0239</a></li>
         <li><a class="link" href="https://www.instagram.com/mockapasteleria/" rel="noopener">Instagram @mockapasteleria</a></li>
+        <li><a class="link" href="https://www.facebook.com/mockapasteleria/" rel="noopener">Facebook Mocka Pastelería</a></li>
         <li><a class="link" href="https://www.instagram.com/yos___art/" rel="noopener">Yos Art, la artista</a></li>
-        <li>Bogotá, Colombia</li>
+      </ul>
+      <ul class="foot__links">
+        <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Mocka+Pasteler%C3%ADa%2C+Carrera+16+%2335-56%2C+Teusaquillo%2C+Bogot%C3%A1" rel="noopener">Carrera 16 # 35-56, Teusaquillo, Bogotá</a></li>
+        <li>Lunes a viernes, 8:00 a. m. a 4:30 p. m.</li>
+        <li>Sábados, 9:00 a. m. a 12:00 m.</li>
       </ul>
     </div>
     <div class="foot__end">
@@ -383,6 +522,22 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2" defer></script>
+  <a class="wa-float" href="https://wa.me/573006080239?text=Hola%20Mocka%2C%20quiero%20cotizar%20una%20torta." data-wa aria-label="Escribir a Mocka por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="wa-float__tip">Escríbenos</span></a>
+
+  <dialog class="lb" data-lb aria-labelledby="lb-title">
+    <figure class="lb__fig">
+      <img class="lb__img" src="" alt="" width="1200" height="1500">
+      <figcaption class="lb__cap">
+        <h3 class="lb__title" id="lb-title"></h3>
+        <p class="lb__line"></p>
+        <a class="button button--wa lb__ask" href="https://wa.me/573006080239" data-wa><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Quiero una así</a>
+      </figcaption>
+    </figure>
+    <button class="lb__btn lb__prev" type="button" data-lb-prev aria-label="Torta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lb__btn lb__next" type="button" data-lb-next aria-label="Torta siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="lb__btn lb__close" type="button" data-lb-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

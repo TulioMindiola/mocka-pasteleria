@@ -1,4 +1,4 @@
-// Mocka Pastelería — bar, reveals, folder previews, triceratops views, gallery index and the name builder.
+// Mocka Pastelería — bar, reveals, folder previews, triceratops views, gallery (filters, more, lightbox), season strip and the name builder.
 (() => {
   const WA = "573006080239";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,152 +63,122 @@
     stack.addEventListener("focusout", (e) => { if (!stack.contains(e.relatedTarget)) show("triceratops"); });
   }
 
-  /* Showcase: three views of the triceratops, as tabs. */
-  const tablist = document.querySelector(".show__tabs");
-  const tabs = [...document.querySelectorAll(".show__tabs [role=tab]")];
-  const views = [...document.querySelectorAll(".show__plate img")];
-  const placeTab = tablist ? thumbFor(tablist, () => tablist.querySelector('[aria-selected="true"]')) : () => {};
-  const pick = (i, focus) => {
-    tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
-    views.forEach((v) => v.classList.toggle("is-on", v.dataset.view === String(i)));
-    placeTab();
-    if (focus) tabs[i].focus();
-  };
-  tabs.forEach((t, i) => {
-    t.tabIndex = i === 0 ? 0 : -1;
-    t.addEventListener("click", () => pick(i));
-    t.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); pick((i + 1) % tabs.length, true); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); pick((i - 1 + tabs.length) % tabs.length, true); }
+  /* Showcase: four views of the triceratops, as tabs. */
+  const tablist = document.querySelector("#triceratops .show__tabs");
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll("[role=tab]")];
+    const views = [...document.querySelectorAll("#triceratops .show__plate img")];
+    const placeTab = thumbFor(tablist, () => tablist.querySelector('[aria-selected="true"]'));
+    const pick = (i, focus) => {
+      tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      views.forEach((v) => v.classList.toggle("is-on", v.dataset.view === String(i)));
+      placeTab();
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener("click", () => pick(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); pick((i - 1 + tabs.length) % tabs.length, true); }
+      });
     });
-  });
+    // the next views load as soon as the section is near, so a tab never waits on the network
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { views.forEach((v) => (v.loading = "eager")); o.disconnect(); } }, { rootMargin: "400px" }).observe(tablist);
+  }
 
-  /* Gallery: one frame; the names change it, and it moves on by itself while on screen. */
+  /* Gallery: filters by kind, twelve at first (eight on a phone), "ver todas" for the rest. */
   const gal = document.querySelector(".gal");
   if (gal) {
-    const captions = [
-      "Diseño original y muy alegre, con calavera, papel picado y guitarra.",
-      "La petición fue clara: «quiero que se vea horrorosa». Y así quedó.",
-      "Chocolatoso, con fantasmitas, calabazas y hongos entre los árboles.",
-      "La cumpleañera con su compañero de cuatro patas. Todo comestible.",
-      "Un rincón con teteras, tazas y postres, dentro de la torta.",
-      "Versión Coachella 2025, para los little monsters.",
-      "Torta y cake pops a juego para el cumpleañero.",
-      "Minimalista, con textura de piedra y huellas sobre la crema.",
-    ];
-    const slides = [...gal.querySelectorAll(".gal__window img")];
-    const buttons = [...gal.querySelectorAll("[data-slide]")];
-    const caption = gal.querySelector(".gal__caption");
-    const list = gal.querySelector(".gal__list");
-    const win = gal.querySelector(".gal__window");
-    const placeGal = thumbFor(list, () => list.querySelector('[aria-pressed="true"]'));
-    let at = 0, timer = 0, visible = false, held = false;
-    const go = (i) => {
-      at = (i + slides.length) % slides.length;
-      slides.forEach((s, j) => s.classList.toggle("is-on", j === at));
-      buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === at)));
-      caption.textContent = captions[at];
-      placeGal();
-      const next = slides[(at + 1) % slides.length];
-      if (next.loading === "lazy") next.loading = "eager";
-      const prev = slides[(at - 1 + slides.length) % slides.length];
-      if (prev.loading === "lazy") prev.loading = "eager";
+    const tiles = [...gal.querySelectorAll(".tile")];
+    const filters = [...gal.querySelectorAll("[data-cat]")].filter((b) => b.tagName === "BUTTON");
+    const more = gal.querySelector("[data-more]");
+    const phone = matchMedia("(max-width: 640px)");
+    let cat = "todas", open = false;
+    const inCat = (t) => cat === "todas" || t.dataset.cat === cat;
+    filters.forEach((b) => {
+      const c = b.dataset.cat;
+      b.querySelector("span").textContent = tiles.filter((t) => c === "todas" || t.dataset.cat === c).length;
+    });
+    const render = (animate) => {
+      const limit = open ? Infinity : phone.matches ? 8 : 12;
+      let n = 0, k = 0;
+      tiles.forEach((t) => {
+        const was = !t.hidden;
+        const show = inCat(t) && n++ < limit;
+        t.hidden = !show;
+        t.classList.remove("is-shown");
+        if (show && animate && !was) { t.style.setProperty("--k", k++ % 12); t.offsetWidth; t.classList.add("is-shown"); }
+      });
+      const total = tiles.filter(inCat).length;
+      more.hidden = total <= (phone.matches ? 8 : 12);
+      more.textContent = open ? "Ver menos" : `Ver todas las tortas (${total})`;
+      filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
     };
-    const tick = () => {
-      clearTimeout(timer);
-      if (visible && !held && !document.hidden && !reduce.matches) timer = setTimeout(() => { go(at + 1); tick(); }, 3400);
-    };
-    document.addEventListener("visibilitychange", tick);
+    const choose = (c) => { cat = c; open = false; render(true); };
+    filters.forEach((b) => b.addEventListener("click", () => choose(b.dataset.cat)));
+    more.addEventListener("click", () => {
+      open = !open;
+      render(true);
+      if (!open) gal.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    phone.addEventListener("change", () => render(false));
+    // the five photo doors in Yos's panel open the gallery on their kind
+    document.querySelectorAll("a[data-filter]").forEach((a) => a.addEventListener("click", () => choose(a.dataset.filter)));
+    render(false);
 
-    /* Swipe: the photo follows the finger 1:1 and the neighbour it is heading to shows underneath;
-       on release the throw is projected forward (Apple's deceleration formula) and that landing
-       point decides whether it goes on or settles back. */
-    const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
-    const project = (v /* px/ms */, rate = 0.998) => v * rate / (1 - rate);
-    const offset = (img) => new DOMMatrixReadOnly(getComputedStyle(img).transform).m41;
-    let drag = null, swiped = false;
-    // while the finger owns a photo, the slow Ken Burns transition must not lag it
-    const hold = (img, z) => {
-      clearTimeout(img.settleTimer);
-      if (img.settleAnim) img.settleAnim.cancel();
-      img.style.transition = "none";
-      img.style.zIndex = z;
-    };
-    const letGo = (img) => ["transition", "transform", "opacity", "filter", "z-index"].forEach((p) => img.style.removeProperty(p));
-    const settle = (img, from, to, ms) => {
-      img.style.transition = "opacity 600ms ease, filter 600ms ease";
-      ["transform", "opacity", "filter"].forEach((p) => img.style.removeProperty(p));
-      img.settleAnim = img.animate([{ transform: from }, { transform: to }], { duration: ms, easing: EASE });
-      img.settleTimer = setTimeout(() => letGo(img), ms + 40);
-    };
-    win.addEventListener("pointerdown", (e) => {
-      if (drag || e.button > 0) return;
-      swiped = false;
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, base: 0, dx: 0, dir: 0, peek: null, axis: "", trail: [[e.timeStamp, e.clientX]] };
-    });
-    win.addEventListener("pointermove", (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const mx = e.clientX - drag.x, my = e.clientY - drag.y;
-      const img = slides[at], w = win.clientWidth;
-      if (!drag.axis) {
-        if (Math.hypot(mx, my) < 10) return;
-        drag.axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
-        if (drag.axis === "y") { drag = null; return; }
-        win.setPointerCapture(drag.id);
-        held = true; tick();
-        // grab it where it is on screen, even mid-settle, so a second flick never jumps
-        drag.base = offset(img);
-        hold(img, 1);
-      }
-      const dx = drag.dx = drag.base + mx;
-      const dir = dx < 0 ? 1 : -1;
-      if (dir !== drag.dir) {
-        if (drag.peek) letGo(drag.peek);
-        drag.dir = dir;
-        drag.peek = slides[(at + dir + slides.length) % slides.length];
-        hold(drag.peek, 0);
-        drag.peek.style.opacity = "1";
-        drag.peek.style.filter = "none";
-      }
-      drag.peek.style.transform = `translateX(${dir * 0.35 * Math.max(0, w - Math.abs(dx))}px)`;
-      drag.trail.push([e.timeStamp, e.clientX]);
-      if (drag.trail.length > 5) drag.trail.shift();
-      img.style.transform = `translateX(${dx}px)`;
-    });
-    const end = (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const d = drag; drag = null;
-      if (d.axis !== "x") return;
-      swiped = true;
-      held = false;
-      // velocity over the last 100ms only: a finger that stopped before lifting threw nothing
-      const recent = [...d.trail, [e.timeStamp, e.clientX]].filter(([t]) => t >= e.timeStamp - 100);
-      const [t0, x0] = recent[0], [t1, x1] = recent[recent.length - 1];
-      const v = t1 > t0 ? (x1 - x0) / (t1 - t0) : 0;
-      const landing = d.dx + project(v);
-      const w = win.clientWidth, cur = slides[at], peek = d.peek;
-      const from = `translateX(${d.dx}px)`, peekFrom = `translateX(${offset(peek)}px)`;
-      if (e.type !== "pointercancel" && Math.abs(landing) > w * 0.3 && (landing < 0 ? 1 : -1) === d.dir) {
-        settle(cur, from, `translateX(${-d.dir * w}px)`, 600);
-        go(at + d.dir);
-        settle(peek, peekFrom, "translateX(0px)", 520);
-      } else {
-        settle(cur, from, "translateX(0px)", 420);
-        settle(peek, peekFrom, `translateX(${d.dir * 0.35 * w}px)`, 420);
-      }
-      tick();
-    };
-    win.addEventListener("pointerup", end);
-    win.addEventListener("pointercancel", end);
-    buttons.forEach((b, j) => {
-      b.addEventListener("click", () => { go(j); tick(); });
-      b.addEventListener("pointerenter", () => { if (fine.matches) { held = true; go(j); tick(); } });
-      b.addEventListener("focus", () => { held = true; tick(); });
-      b.addEventListener("blur", () => { held = false; tick(); });
-    });
-    list.addEventListener("pointerleave", () => { held = false; tick(); });
-    win.addEventListener("click", () => { if (swiped) { swiped = false; return; } go(at + 1); tick(); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; tick(); }, { threshold: 0.3 }).observe(gal);
+    /* Lightbox: the big photo, its story and a WhatsApp link that names the cake. */
+    const lb = document.querySelector("[data-lb]");
+    if (lb && lb.showModal) {
+      const img = lb.querySelector(".lb__img");
+      const title = lb.querySelector(".lb__title");
+      const line = lb.querySelector(".lb__line");
+      const ask = lb.querySelector(".lb__ask");
+      let list = [], at = 0, opener = null;
+      const show = (i) => {
+        at = (i + list.length) % list.length;
+        const b = list[at].querySelector("button");
+        img.src = b.dataset.full;
+        img.width = +b.dataset.w; img.height = +b.dataset.h;
+        img.alt = b.querySelector("img").alt;
+        title.textContent = b.querySelector(".tile__name").textContent;
+        line.textContent = b.querySelector(".tile__line").textContent;
+        ask.href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola Mocka, vi la torta «${title.textContent}» en su página y quiero una así.`)}`;
+        [list[at + 1], list[at - 1]].forEach((t) => { if (t) new Image().src = t.querySelector("button").dataset.full; });
+      };
+      tiles.forEach((t) => t.querySelector("button").addEventListener("click", (e) => {
+        list = tiles.filter((x) => inCat(x));
+        opener = e.currentTarget;
+        show(list.indexOf(t));
+        lb.showModal();
+      }));
+      lb.querySelector("[data-lb-prev]").addEventListener("click", () => show(at - 1));
+      lb.querySelector("[data-lb-next]").addEventListener("click", () => show(at + 1));
+      lb.querySelector("[data-lb-close]").addEventListener("click", () => lb.close());
+      lb.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+      });
+      // a click on the dark around the photo closes it
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+      lb.addEventListener("close", () => { img.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); });
+      // swipe left or right on a phone
+      let sx = null, sy = 0;
+      img.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; });
+      img.addEventListener("pointerup", (e) => {
+        if (sx === null) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+      });
+      img.addEventListener("pointercancel", () => { sx = null; });
+    }
+  }
+
+  /* Season: the Christmas strip shows itself from 15 November to 31 December. */
+  const season = document.querySelector("[data-season]");
+  if (season) {
+    const d = new Date(), m = d.getMonth();
+    if ((m === 10 && d.getDate() >= 15) || m === 11) season.hidden = false;
   }
 
   /* The reel of named cakes plays only while on screen, and never under reduced motion. */
